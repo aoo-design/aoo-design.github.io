@@ -1,0 +1,312 @@
+:root {
+    --green: #58cc02;
+    --green-dark: #46a302;
+    --green-text: #58a700;
+    --yellow: #ffc800;
+    --blue: #1cb0f6;
+    --background: #f7f7f7;
+    --text: #3c3c3c;
+    --muted: #777;
+    --border: #e5e5e5;
+    --correct-bg: #d7ffb8;
+    --incorrect-bg: #ffdfe0;
+    --incorrect-text: #ea2b2b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--text);
+    font-family: "Segoe UI", "Yu Gothic UI", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+}
+
+button {
+    font: inherit;
+}
+
+.app-shell {
+    width: min(720px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 28px 0 140px;
+}
+
+.app-header {
+    margin-bottom: 24px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.brand-icon {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--yellow);
+    font-size: 24px;
+}
+
+h1 {
+    margin: 0;
+    color: var(--green-dark);
+    font-size: clamp(24px, 5vw, 34px);
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.progress-track {
+    height: 14px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #e5e5e5;
+}
+
+.progress-bar {
+    width: 10%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--green), #89e219);
+    transition: width 280ms ease;
+}
+
+.quiz-card {
+    min-height: 510px;
+    padding: 32px;
+    border: 2px solid var(--border);
+    border-radius: 24px;
+    background: #fff;
+    box-shadow: 0 8px 0 #d8d8d8;
+}
+
+.loading-area,
+.error-area {
+    display: grid;
+    min-height: 440px;
+    place-items: center;
+    align-content: center;
+    gap: 16px;
+    text-align: center;
+}
+
+.spinner {
+    width: 48px;
+    height: 48px;
+    border: 6px solid #e5e5e5;
+    border-top-color: var(--green);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.question-area {
+    text-align: center;
+}
+
+.pokemon-image-wrap {
+    display: grid;
+    width: 190px;
+    height: 190px;
+    margin: 0 auto 8px;
+    place-items: center;
+    border-radius: 50%;
+    background: #f0f8e8;
+}
+
+.pokemon-image {
+    width: 160px;
+    height: 160px;
+    object-fit: contain;
+}
+
+.pokemon-name {
+    margin: 0 0 22px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.english-sentence {
+    margin: 0 0 10px;
+    font-size: clamp(21px, 4vw, 27px);
+    font-weight: 700;
+    line-height: 1.55;
+}
+
+.japanese-hint {
+    margin: 0 0 26px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.choice-button,
+.retry-button,
+.next-button {
+    cursor: pointer;
+    border: 0;
+    border-radius: 12px;
+    font-weight: 800;
+    transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+}
+
+.choice-button {
+    min-height: 58px;
+    padding: 10px 16px;
+    border: 2px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    box-shadow: 0 5px 0 #d7d7d7;
+}
+
+.choice-button:hover:not(:disabled) {
+    border-color: var(--blue);
+    background: #edfaff;
+}
+
+.choice-button:active:not(:disabled),
+.retry-button:active,
+.next-button:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+.choice-button:disabled {
+    cursor: default;
+}
+
+.choice-button.correct {
+    border-color: var(--green);
+    background: var(--correct-bg);
+    color: var(--green-text);
+    box-shadow: 0 5px 0 #a5d983;
+}
+
+.choice-button.incorrect {
+    border-color: var(--incorrect-text);
+    background: var(--incorrect-bg);
+    color: var(--incorrect-text);
+    box-shadow: 0 5px 0 #e4a2a5;
+}
+
+.retry-button,
+.next-button {
+    padding: 14px 26px;
+    background: var(--green);
+    color: #fff;
+    box-shadow: 0 5px 0 var(--green-dark);
+}
+
+.feedback {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 10;
+    padding: 20px;
+    border-top: 2px solid transparent;
+    animation: slide-up 220ms ease-out;
+}
+
+.feedback.correct {
+    border-color: #b8e986;
+    background: var(--correct-bg);
+}
+
+.feedback.incorrect {
+    border-color: #f4b6b9;
+    background: var(--incorrect-bg);
+}
+
+.feedback-content {
+    display: flex;
+    width: min(680px, 100%);
+    margin: 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.feedback-title,
+.feedback-detail {
+    margin: 0;
+}
+
+.feedback-title {
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.feedback.correct .feedback-title {
+    color: var(--green-text);
+}
+
+.feedback.incorrect .feedback-title {
+    color: var(--incorrect-text);
+}
+
+.feedback-detail {
+    margin-top: 4px;
+    color: var(--text);
+}
+
+.feedback .next-button {
+    flex-shrink: 0;
+}
+
+@keyframes slide-up {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+}
+
+@media (max-width: 520px) {
+    .app-shell {
+        width: min(100% - 20px, 720px);
+        padding-top: 18px;
+    }
+
+    .quiz-card {
+        min-height: 470px;
+        padding: 24px 18px;
+    }
+
+    .choices {
+        grid-template-columns: 1fr;
+    }
+
+    .feedback-content {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .next-button {
+        width: 100%;
+    }
+}

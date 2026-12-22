@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PokéAPIを使ったポケモン英語穴埋めクイズ">
+    <title>PokéLearn English</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app-shell">
+        <header class="app-header">
+            <div class="brand">
+                <span class="brand-icon" aria-hidden="true">⚡</span>
+                <h1>PokéLearn English</h1>
+            </div>
+            <div class="progress-area" aria-label="クイズの進捗">
+                <div class="progress-label">
+                    <span id="progressText">問題 1 / 10</span>
+                    <span id="scoreText">正解 0</span>
+                </div>
+                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1">
+                    <div id="progressBar" class="progress-bar"></div>
+                </div>
+            </div>
+        </header>
+
+        <section id="quizCard" class="quiz-card" aria-live="polite">
+            <div id="loadingArea" class="loading-area">
+                <div class="spinner" aria-hidden="true"></div>
+                <p>Loading...</p>
+            </div>
+
+            <div id="questionArea" class="question-area" hidden>
+                <div class="pokemon-image-wrap">
+                    <img id="pokemonImage" class="pokemon-image" alt="">
+                </div>
+                <p id="pokemonName" class="pokemon-name"></p>
+                <p id="englishSentence" class="english-sentence"></p>
+                <p id="japaneseHint" class="japanese-hint"></p>
+                <div id="choices" class="choices" aria-label="選択肢"></div>
+            </div>
+
+            <div id="errorArea" class="error-area" hidden>
+                <p>ポケモンのデータを取得できませんでした。</p>
+                <button id="retryButton" class="retry-button" type="button">もう一度試す</button>
+            </div>
+        </section>
+    </main>
+
+    <div id="feedback" class="feedback" aria-live="assertive" hidden>
+        <div class="feedback-content">
+            <div>
+                <p id="feedbackTitle" class="feedback-title"></p>
+                <p id="feedbackDetail" class="feedback-detail"></p>
+            </div>
+            <button id="nextButton" class="next-button" type="button">次へ</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
