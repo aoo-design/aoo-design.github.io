@@ -217,7 +217,7 @@ h1 {
     padding: 24px;
     border-top: 2px solid var(--border);
     background: #fff;
-    transform: translateY(calc(100% - 92px));
+    transform: translateY(calc(100% - 100px));
     transition: transform 0.3s ease;
 }
 
