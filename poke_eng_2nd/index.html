@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PokéAPIを使ったポケモン英語学習クイズ">
+    <title>PokéLearn English</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="status-header">
+        <button id="close-button" class="close-button" type="button" aria-label="クイズを終了">×</button>
+
+        <div class="progress-area">
+            <div class="progress-track" role="progressbar" aria-label="クイズの進捗" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <span id="question-count" class="question-count">1 / 5</span>
+        </div>
+
+        <div class="status-items">
+            <div class="status-item hearts" aria-label="ライフ">
+                <span aria-hidden="true">💚</span>
+                <strong id="hearts-value">5</strong>
+            </div>
+            <div class="status-item streak" aria-label="ストリーク">
+                <span aria-hidden="true">🔥</span>
+                <strong id="streak-value">0</strong>
+            </div>
+            <div class="status-item xp" aria-label="経験値">
+                <span aria-hidden="true">⚡</span>
+                <strong id="xp-value">0</strong>
+            </div>
+        </div>
+    </header>
+
+    <main id="quiz-container" class="quiz-container">
+        <p class="eyebrow">POKÉMON ENGLISH</p>
+        <h1>空欄に入る正しい英単語を選ぼう！</h1>
+
+        <div class="pokemon-frame">
+            <img id="pokemon-img" src="" alt="ポケモンの公式イラスト">
+        </div>
+
+        <div id="question-card" class="question-card" aria-live="polite">
+            <p id="question-text" class="question-text">Loading...</p>
+            <p id="japanese-translation" class="japanese-translation">日本語訳を読み込み中...</p>
+            <div id="options-container" class="options-grid"></div>
+        </div>
+    </main>
+
+    <section id="bottom-sheet" class="bottom-sheet" aria-live="assertive" aria-hidden="true">
+        <div class="sheet-content">
+            <p id="sheet-message" class="sheet-message"></p>
+            <button id="action-btn" class="action-button" type="button" disabled>CHECK</button>
+        </div>
+    </section>
+
+    <div id="game-over-modal" class="modal" hidden>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div id="modal-icon" class="modal-icon" aria-hidden="true">💚</div>
+            <h2 id="modal-title">ゲームオーバー</h2>
+            <p id="modal-message">ライフがなくなりました。もう一度挑戦しましょう！</p>
+            <button id="restart-button" class="restart-button" type="button">もう一度</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
