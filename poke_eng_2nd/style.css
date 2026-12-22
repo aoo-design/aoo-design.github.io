@@ -217,12 +217,20 @@ h1 {
     padding: 24px;
     border-top: 2px solid var(--border);
     background: #fff;
-    transform: translateY(100%);
+    transform: translateY(calc(100% - 92px));
     transition: transform 0.3s ease;
 }
 
 .bottom-sheet.show {
     transform: translateY(0);
+}
+
+.bottom-sheet .sheet-message {
+    visibility: hidden;
+}
+
+.bottom-sheet.show .sheet-message {
+    visibility: visible;
 }
 
 .bottom-sheet.correct {
